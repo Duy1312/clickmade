@@ -1,0 +1,17 @@
+{
+  "name": "clickmade",
+  "version": "0.1.0",
+  "description": "Say what site you want, pick one of three, click what to change, put it online. Your own Claude Code or Codex does the work.",
+  "type": "module",
+  "bin": { "clickmade": "bin/clickmade.js" },
+  "files": ["bin", "src", "ui"],
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node bin/clickmade.js", "test": "node --test" },
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.66.1",
+    "qrcode-generator": "2.0.4"
+  },
+  "keywords": ["claude-code", "codex", "ai-agent", "website-builder", "no-code", "beginner"],
+  "license": "MIT"
+}

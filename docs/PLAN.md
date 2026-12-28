@@ -25,7 +25,7 @@
 6. Publishing gives a URL and a QR code. Without a Cloudflare sign-in the site lives 60 minutes and the page shows the time left and the link to keep it. Cloudflare's terms are shown before the button that accepts them. Unfilled facts block publishing and are listed.
 7. Closing and reopening continues where the project was. Work that was running is shown as interrupted, with "Try again".
 8. UI in English and Vietnamese, chosen from the browser, switchable. Usable at 375 and 1280 px, by keyboard, with reduced motion.
-9. The agent can only read and write inside the project folder and has no shell. Generated pages cannot call Clickmade's own API.
+9. For Claude Code, the agent can only read and write inside the project folder and has no shell or MCP tools. For Codex, `--ignore-user-config` blocks user MCP servers and `--sandbox read-only|workspace-write` confines writes to the project folder (Updated 2026-12-28: Codex's sandbox still permits shell commands and local reads; preview and shot servers enforce `realpath` containment). Generated pages cannot call Clickmade's own API.
 
 Reference to beat: Lovable's first run (sentence to preview) for simplicity; open-design's comment mode for pointing.
 
@@ -57,7 +57,7 @@ Target    = { selector, tag, text, html }          // text ≤ 200, html ≤ 150
 Finding   = { id, kind, view: 'phone'|'desktop', selector?, detail, shot? }
 ErrorCode = 'no-agent'|'not-signed-in'|'quota'|'interrupted'|'empty'|'no-browser'|'offline'|'unknown'
 ```
-Tokens: the agent writes `{{key}}` in HTML text or attributes, or `{{key|digits}}` inside `tel:`, `wa.me` and `zalo.me` links. `render(html, facts, {missing})` HTML-escapes values. In previews a missing fact shows its label in brackets. In `dist/` it is an error. Only `.html` files are rendered; the prompt forbids tokens in scripts.
+Tokens: the agent writes `{{key}}` in HTML text or attributes, `{{key|tel}}` inside `tel:` links (keeps a leading `+` plus digits), `{{key|wa}}` inside `wa.me` links (international digits without `+` or leading `00`; domestic leading-`0` numbers block publishing), or `{{key|digits}}` inside `zalo.me` links (Updated 2026-12-28). `render(html, facts, {missing})` HTML-escapes values. In previews a missing fact shows its label in brackets. In `dist/` it is an error. Only `.html` files are rendered; the prompt forbids tokens in scripts.
 
 ## Files
 | File | Job |

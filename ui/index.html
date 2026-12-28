@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="clickmade-token" content="__CLICKMADE_TOKEN__">
+  <meta name="clickmade-preview" content="__CLICKMADE_PREVIEW__">
+  <title>Clickmade</title>
+  <link rel="stylesheet" href="/ui/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" id="brand-btn" class="brand">Clickmade</button>
+      <nav id="step-nav" class="step-nav" aria-label="Project steps" hidden></nav>
+      <div class="topbar-actions">
+        <button type="button" id="lang-btn" class="btn btn-ghost btn-sm"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="app"></main>
+  <div id="live-status" class="sr-only" aria-live="polite"></div>
+
+  <script type="module" src="/ui/app.js"></script>
+</body>
+</html>
